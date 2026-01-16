@@ -1,6 +1,6 @@
 # SimpleShelf
 
-[![npm version](https://img.shields.io/npm/v/simpleshelf.svg)](https://www.npmjs.com/package/simpleshelf)
+[![npm version](https://badgen.net/npm/v/simpleshelf)](https://www.npmjs.com/package/simpleshelf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A beautiful 3D bookshelf component with cover peek on hover. Perfect for showcasing your reading list on your personal site.
