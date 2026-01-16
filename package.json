@@ -4,7 +4,7 @@
   "description": "A beautiful 3D bookshelf component with cover peek on hover",
   "main": "dist/simpleshelf.js",
   "module": "dist/simpleshelf.esm.js",
-  "types": "dist/simpleshelf.d.ts",
+  "types": "dist/index.d.ts",
   "style": "dist/simpleshelf.css",
   "files": [
     "dist"
@@ -21,7 +21,8 @@
     "css",
     "component",
     "reading",
-    "shelf"
+    "shelf",
+    "typescript"
   ],
   "author": "Katrina Tantay <hi@katrinatantay.com>",
   "license": "MIT",
@@ -32,5 +33,9 @@
   "bugs": {
     "url": "https://github.com/kat3samsin/simpleshelf/issues"
   },
-  "homepage": "https://github.com/kat3samsin/simpleshelf#readme"
+  "homepage": "https://github.com/kat3samsin/simpleshelf#readme",
+  "devDependencies": {
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.0"
+  }
 }

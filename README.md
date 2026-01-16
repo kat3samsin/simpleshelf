@@ -12,11 +12,10 @@ A beautiful 3D bookshelf component with cover peek on hover. Perfect for showcas
 - 3D book spines with cover peek on hover
 - Automatic book sizing based on page count
 - Reading progress indicators
-- Loading state with fun messages
 - Book covers from Open Library API
-- Dark mode support
-- Fully responsive
 - Zero dependencies
+- TypeScript support
+- Random tilt and spacing (no manual configuration needed!)
 
 ## Installation
 
@@ -27,21 +26,34 @@ npm install simpleshelf
 Or via CDN:
 
 ```html
-<link
-  rel="stylesheet"
-  href="https://unpkg.com/simpleshelf/dist/simpleshelf.css"
-/>
+<link rel="stylesheet" href="https://unpkg.com/simpleshelf/dist/simpleshelf.css" />
 <script src="https://unpkg.com/simpleshelf/dist/simpleshelf.js"></script>
 ```
 
 ## Quick Start
 
-### Using ES Modules
+Just provide a simple array of books - that's it! Tilt, spacing, and colors are automatically randomized if not provided.
+
+### Minimal Example
 
 ```javascript
 import SimpleShelf from 'simpleshelf';
 import 'simpleshelf/dist/simpleshelf.css';
 
+const books = [
+  { title: 'Project Hail Mary', author: 'Andy Weir', isbn: '9780593135204' },
+  { title: 'Dark Matter', author: 'Blake Crouch', isbn: '9781101904220' },
+  { title: 'The Passage', author: 'Justin Cronin', isbn: '9780345504968' },
+];
+
+const container = document.getElementById('bookshelf');
+const shelf = SimpleShelf.createShelf(books);
+container.appendChild(shelf);
+```
+
+### With More Details
+
+```javascript
 const books = [
   {
     title: 'Project Hail Mary',
@@ -50,8 +62,7 @@ const books = [
     pages: 496,
     color: '#1C1C1C',
     progress: 75,
-    tilt: 2,
-    gap: 30
+    status: 'Reading'
   },
   {
     title: 'Dark Matter',
@@ -59,88 +70,57 @@ const books = [
     isbn: '9781101904220',
     pages: 342,
     color: '#0D1B2A',
-    tilt: -3,
-    gap: 28
+    progress: 100,
+    status: 'Finished'
   }
 ];
 
-const container = document.getElementById('bookshelf');
 const shelf = SimpleShelf.createShelf(books, {
-  align: 'left',
   showProgress: true,
   onBookClick: (book) => console.log('Clicked:', book.title)
 });
-container.appendChild(shelf);
 ```
 
-### Using HTML + Script Tag
+### HTML + Script Tag
 
 ```html
 <!DOCTYPE html>
 <html>
-  <head>
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/simpleshelf/dist/simpleshelf.css"
-    />
-  </head>
-  <body>
-    <div id="shelf-loading" class="simpleshelf-loading">
-      <div class="simpleshelf-loading__spinner"></div>
-      <p class="simpleshelf-loading__text">Loading shelf...</p>
-    </div>
+<head>
+  <link rel="stylesheet" href="https://unpkg.com/simpleshelf/dist/simpleshelf.css" />
+</head>
+<body>
+  <div id="bookshelf"></div>
 
-    <div
-      id="bookshelf"
-      class="simpleshelf-wrapper simpleshelf-wrapper--loading"
-    ></div>
+  <script src="https://unpkg.com/simpleshelf/dist/simpleshelf.js"></script>
+  <script>
+    const books = [
+      { title: 'Project Hail Mary', author: 'Andy Weir', isbn: '9780593135204' },
+      { title: 'Dark Matter', author: 'Blake Crouch', isbn: '9781101904220' }
+    ];
 
-    <script src="https://unpkg.com/simpleshelf/dist/simpleshelf.js"></script>
-    <script>
-      const books = [
-        {
-          title: 'Project Hail Mary',
-          author: 'Andy Weir',
-          isbn: '9780593135204',
-          pages: 496,
-          color: '#1C1C1C',
-          tilt: 2,
-          gap: 30
-        },
-        {
-          title: 'Dark Matter',
-          author: 'Blake Crouch',
-          isbn: '9781101904220',
-          pages: 342,
-          color: '#0D1B2A',
-          tilt: -3,
-          gap: 28
-        }
-      ];
-
-      const container = document.getElementById('bookshelf');
-      const shelf = SimpleShelf.createShelf(books, { showProgress: true });
-      container.appendChild(shelf);
-
-      SimpleShelf.initLoadingState('bookshelf', 'shelf-loading');
-    </script>
-  </body>
+    const container = document.getElementById('bookshelf');
+    const shelf = SimpleShelf.default.createShelf(books);
+    container.appendChild(shelf);
+  </script>
+</body>
 </html>
 ```
 
-## Book Object
+## Book Properties
 
-| Property   | Type   | Required | Description                            |
-| ---------- | ------ | -------- | -------------------------------------- |
-| `title`    | string | Yes      | Book title                             |
-| `author`   | string |          | Author name                            |
-| `isbn`     | string |          | ISBN (fetches cover from Open Library) |
-| `pages`    | number | Yes      | Page count (affects book size)         |
-| `color`    | string | Yes      | Spine color (hex)                      |
-| `progress` | number |          | Reading progress 0-100                 |
-| `tilt`     | number |          | Lean angle in degrees                  |
-| `gap`      | number |          | Right margin in pixels                 |
-| `status`   | string |          | Status text (e.g., "Reading", "TBR")   |
+| Property   | Type   | Required | Description                                |
+| ---------- | ------ | -------- | ------------------------------------------ |
+| `title`    | string | Yes      | Book title                                 |
+| `author`   | string |          | Author name                                |
+| `isbn`     | string |          | ISBN (fetches cover from Open Library)     |
+| `pages`    | number |          | Page count (affects book size, default 300)|
+| `color`    | string |          | Spine color (hex, random if not provided)  |
+| `progress` | number |          | Reading progress 0-100                     |
+| `status`   | string |          | Status text (e.g., "Reading", "TBR")       |
+| `url`      | string |          | URL to open when book is clicked           |
+
+**Note:** `tilt` and `gap` are automatically randomized - no need to specify them!
 
 ## API
 
@@ -148,11 +128,11 @@ container.appendChild(shelf);
 
 Creates a shelf element with books.
 
-```javascript
+```typescript
 const shelf = SimpleShelf.createShelf(books, {
-  align: 'left', // 'left' | 'center' | 'right'
-  showProgress: true, // Show reading progress bars
-  onBookClick: (book, element) => {} // Click handler
+  align: 'left',       // 'left' | 'center' | 'right'
+  showProgress: true,  // Show reading progress bars
+  onBookClick: (book, element) => {}  // Click handler
 });
 ```
 
@@ -160,24 +140,54 @@ const shelf = SimpleShelf.createShelf(books, {
 
 Creates a single book element.
 
-### `initLoadingState(wrapperId, loadingId)`
+```typescript
+const bookEl = SimpleShelf.createBook({
+  title: 'My Book',
+  isbn: '1234567890'
+}, {
+  showProgress: true,
+  onClick: (book, element) => {}
+});
+```
 
-Shows loading spinner until covers load.
+### `normalizeBook(input)` / `normalizeBooks(inputs)`
 
-### `initModal(modalId)`
+Convert minimal book input(s) into full book objects with all properties filled in.
 
-Enables modal popups. Returns `{ open, close }`.
+```typescript
+const fullBook = SimpleShelf.normalizeBook({ title: 'My Book' });
+// Returns: { title: 'My Book', author: '', isbn: '', pages: 300, color: '#...', tilt: 2, gap: 28, ... }
+```
 
 ### Helper Functions
 
-```javascript
-SimpleShelf.getThickness(pages); // Calculate book width
-SimpleShelf.getHeight(pages); // Calculate book height
-SimpleShelf.muteColor(hex); // Desaturate a color
-SimpleShelf.getTextColor(bg); // Get contrasting text color
+```typescript
+SimpleShelf.getThickness(pages);  // Calculate book width from pages
+SimpleShelf.getHeight(pages);     // Calculate book height from pages
+SimpleShelf.muteColor(hex);       // Desaturate a color
+SimpleShelf.getTextColor(bg);     // Get contrasting text color
 ```
 
-## Customization
+## TypeScript
+
+Full TypeScript support included:
+
+```typescript
+import SimpleShelf, { BookInput, Book, ShelfOptions } from 'simpleshelf';
+
+const books: BookInput[] = [
+  { title: 'My Book', isbn: '1234567890' }
+];
+
+const options: ShelfOptions = {
+  showProgress: true,
+  onBookClick: (book: Book) => console.log(book.title)
+};
+
+const shelf = SimpleShelf.createShelf(books, options);
+```
+
+## CSS Customization
 
 Override CSS variables:
 
@@ -186,14 +196,8 @@ Override CSS variables:
   --shelf-accent: #d97757;
   --shelf-bg: #f0eee9;
   --shelf-text: #1a1a1a;
-  --shelf-text-secondary: #6b7280;
-  --shelf-border: #d1d5db;
 }
 ```
-
-## Browser Support
-
-Chrome, Firefox, Safari, Edge (all modern browsers)
 
 ## License
 

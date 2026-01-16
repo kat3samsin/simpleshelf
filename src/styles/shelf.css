@@ -79,7 +79,7 @@
 }
 
 .simpleshelf__book:hover .simpleshelf__book-3d {
-  transform: rotateY(-55deg) rotateZ(0deg);
+  transform: rotateY(-55deg) rotateX(-8deg) rotateZ(0deg);
 }
 
 /* Book Spine */
