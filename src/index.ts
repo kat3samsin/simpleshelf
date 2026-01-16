@@ -210,7 +210,11 @@ export function createBook(input: BookInput, options: BookOptions = {}): HTMLEle
 
   const title = document.createElement('span');
   title.className = 'simpleshelf__title';
-  title.textContent = book.title;
+  // Truncate long titles to fit on spine (roughly 1 char per 12px of height)
+  const maxChars = Math.floor(height / 12);
+  title.textContent = book.title.length > maxChars
+    ? book.title.slice(0, maxChars - 1) + '…'
+    : book.title;
   spine.appendChild(title);
 
   if (showProgress && book.progress) {

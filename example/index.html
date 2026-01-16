@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SimpleShelf Example</title>
+  <link rel="stylesheet" href="/dist/simpleshelf.css">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 2rem;
+      background: var(--shelf-bg, #f5f5f5);
+      color: var(--shelf-text, #1a1a1a);
+    }
+    h1 {
+      margin-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>SimpleShelf Example</h1>
+  <div id="bookshelf"></div>
+
+  <script src="/dist/simpleshelf.js"></script>
+  <script>
+    const books = [
+      { title: 'Project Hail Mary', author: 'Andy Weir', isbn: '9780593135204', pages: 496 },
+      { title: 'Dark Matter', author: 'Blake Crouch', isbn: '9781101904220', pages: 342 },
+      { title: 'The Passage', author: 'Justin Cronin', isbn: '9780345504968', pages: 766 },
+      { title: 'Dune', author: 'Frank Herbert', isbn: '9780441172719', pages: 412 },
+      { title: '1984', author: 'George Orwell', isbn: '9780451524935', pages: 328 }
+    ];
+
+    const container = document.getElementById('bookshelf');
+    const shelf = SimpleShelf.default.createShelf(books, {
+      showProgress: true
+    });
+    container.appendChild(shelf);
+  </script>
+</body>
+</html>

@@ -148,7 +148,8 @@ var SimpleShelf = (() => {
     spine.style.cssText = `background: ${spineColor}; color: ${textColor};`;
     const title = document.createElement("span");
     title.className = "simpleshelf__title";
-    title.textContent = book.title;
+    const maxChars = Math.floor(height / 12);
+    title.textContent = book.title.length > maxChars ? book.title.slice(0, maxChars - 1) + "\u2026" : book.title;
     spine.appendChild(title);
     if (showProgress && book.progress) {
       const progress = document.createElement("div");

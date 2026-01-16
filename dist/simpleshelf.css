@@ -102,6 +102,8 @@
   line-height: 1.2;
   backface-visibility: hidden;
   transform-style: preserve-3d;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .simpleshelf__title {

@@ -1,6 +1,6 @@
 {
   "name": "simpleshelf",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A beautiful 3D bookshelf component with cover peek on hover",
   "main": "dist/simpleshelf.js",
   "module": "dist/simpleshelf.esm.js",
@@ -10,6 +10,7 @@
     "dist"
   ],
   "scripts": {
+    "dev": "node scripts/dev.js",
     "build": "node scripts/build.js",
     "prepublishOnly": "npm run build"
   },
