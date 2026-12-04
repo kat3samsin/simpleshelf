@@ -56,40 +56,46 @@
 /* Book Container */
 .simpleshelf__book {
   flex-shrink: 0;
+  width: max-content;
   cursor: pointer;
   position: relative;
   perspective: 800px;
   z-index: 1;
-  transition: z-index 0s;
+  transition: z-index 0s linear 360ms;
 }
 
-.simpleshelf__book:hover {
+.simpleshelf__book:is(:hover, :focus-visible) {
   z-index: 100;
+  transition-delay: 0s;
 }
 
 /* 3D Book Wrapper */
 .simpleshelf__book-3d {
   position: relative;
-  width: 100%;
+  width: max-content;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform 0.3s ease;
-  transform: rotateY(-25deg) rotateZ(var(--tilt, 0deg));
+  transition: transform 360ms cubic-bezier(.22,.61,.36,1);
+  transform: rotateY(-25deg) rotateX(0deg) rotateZ(var(--tilt, 0deg));
   transform-origin: center bottom;
 }
 
-.simpleshelf__book:hover .simpleshelf__book-3d {
+.simpleshelf__book:is(:hover, :focus-visible) .simpleshelf__book-3d {
   transform: rotateY(-55deg) rotateX(-8deg) rotateZ(0deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .simpleshelf__book, .simpleshelf__book-3d { transition: none; }
 }
 
 /* Book Spine */
 .simpleshelf__spine {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
+  position: relative;
+  width: max-content;
+  min-width: var(--spine-width);
   height: 100%;
-  border-radius: 2px;
+  border-radius: 3px;
+  box-shadow: inset 2px 0 3px rgb(255 255 255 / 12%), inset -2px 0 3px rgb(0 0 0 / 18%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -107,10 +113,8 @@
 }
 
 .simpleshelf__title {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-height: 90%;
+  overflow-wrap: anywhere;
+  max-inline-size: 100%;
   position: relative;
   z-index: 2;
 }
