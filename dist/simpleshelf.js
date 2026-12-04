@@ -130,7 +130,7 @@ var SimpleShelf = (() => {
     const textColor = getTextColor(spineColor);
     const bookEl = document.createElement("div");
     bookEl.className = "simpleshelf__book";
-    bookEl.style.cssText = `width: ${thickness}px; height: ${height}px; margin-right: ${book.gap}px; --tilt: ${book.tilt}deg;`;
+    bookEl.style.cssText = `--spine-width: ${thickness}px; height: ${height}px; margin-right: ${book.gap}px; --tilt: ${book.tilt}deg;`;
     if (book.title)
       bookEl.dataset.title = book.title;
     if (book.author)
@@ -148,8 +148,7 @@ var SimpleShelf = (() => {
     spine.style.cssText = `background: ${spineColor}; color: ${textColor};`;
     const title = document.createElement("span");
     title.className = "simpleshelf__title";
-    const maxChars = Math.floor(height / 12);
-    title.textContent = book.title.length > maxChars ? book.title.slice(0, maxChars - 1) + "\u2026" : book.title;
+    title.textContent = book.title;
     spine.appendChild(title);
     if (showProgress && book.progress) {
       const progress = document.createElement("div");

@@ -193,7 +193,7 @@ export function createBook(input: BookInput, options: BookOptions = {}): HTMLEle
 
   const bookEl = document.createElement('div');
   bookEl.className = 'simpleshelf__book';
-  bookEl.style.cssText = `width: ${thickness}px; height: ${height}px; margin-right: ${book.gap}px; --tilt: ${book.tilt}deg;`;
+  bookEl.style.cssText = `--spine-width: ${thickness}px; height: ${height}px; margin-right: ${book.gap}px; --tilt: ${book.tilt}deg;`;
 
   if (book.title) bookEl.dataset.title = book.title;
   if (book.author) bookEl.dataset.author = book.author;
@@ -210,11 +210,7 @@ export function createBook(input: BookInput, options: BookOptions = {}): HTMLEle
 
   const title = document.createElement('span');
   title.className = 'simpleshelf__title';
-  // Truncate long titles to fit on spine (roughly 1 char per 12px of height)
-  const maxChars = Math.floor(height / 12);
-  title.textContent = book.title.length > maxChars
-    ? book.title.slice(0, maxChars - 1) + '…'
-    : book.title;
+  title.textContent = book.title;
   spine.appendChild(title);
 
   if (showProgress && book.progress) {
