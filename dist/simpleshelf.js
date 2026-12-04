@@ -108,6 +108,7 @@ var SimpleShelf = (() => {
     return {
       title: input.title,
       author: input.author || "",
+      ...input.coverUrl ? { coverUrl: input.coverUrl } : {},
       isbn: input.isbn || "",
       pages: input.pages || 300,
       color: input.color || getRandomColor(),
@@ -160,10 +161,10 @@ var SimpleShelf = (() => {
       spine.appendChild(progress);
     }
     book3d.appendChild(spine);
-    if (book.isbn) {
+    if (book.coverUrl || book.isbn) {
       const cover = document.createElement("img");
       cover.className = "simpleshelf__cover";
-      cover.src = `https://covers.openlibrary.org/b/isbn/${book.isbn}-L.jpg`;
+      cover.src = book.coverUrl || `https://covers.openlibrary.org/b/isbn/${book.isbn}-L.jpg`;
       cover.alt = book.title;
       cover.loading = "lazy";
       cover.style.height = `${height}px`;
@@ -185,9 +186,42 @@ var SimpleShelf = (() => {
     }
     return bookEl;
   }
+  function createDisplayBook(input, onClick) {
+    const book = normalizeBook(input);
+    const face = document.createElement(book.url ? "a" : onClick ? "button" : "div");
+    face.className = "simpleshelf__display-book";
+    face.setAttribute("aria-label", [book.title, book.author].filter(Boolean).join(" by "));
+    if (face instanceof HTMLButtonElement)
+      face.type = "button";
+    if (face instanceof HTMLAnchorElement && book.url) {
+      face.href = book.url;
+      face.target = "_blank";
+      face.rel = "noopener";
+    }
+    if (onClick)
+      face.addEventListener("click", () => onClick(book, face));
+    face.append(document.createTextNode(book.title));
+    if (book.coverUrl || book.isbn) {
+      const image = document.createElement("img");
+      image.alt = "";
+      image.onerror = () => image.remove();
+      image.onload = () => {
+        if (image.naturalWidth < 2)
+          image.remove();
+      };
+      image.src = book.coverUrl || `https://covers.openlibrary.org/b/isbn/${book.isbn}-L.jpg`;
+      face.append(image);
+    }
+    return face;
+  }
   function createShelf(books, options = {}) {
     const { align = "left", showProgress = false, onBookClick } = options;
     const shelf = document.createElement("div");
+    if (options.layout === "display") {
+      shelf.className = `simpleshelf--display simpleshelf--${align}`;
+      books.forEach((book) => shelf.append(createDisplayBook(book, onBookClick)));
+      return shelf;
+    }
     shelf.className = `simpleshelf simpleshelf--${align}`;
     books.forEach((bookInput) => {
       const bookEl = createBook(bookInput, { showProgress, onClick: onBookClick });
@@ -253,8 +287,8 @@ var SimpleShelf = (() => {
         authorEl.textContent = `by ${book.author}`;
       if (statusEl)
         statusEl.textContent = book.status || "";
-      if (imgEl && book.isbn) {
-        imgEl.src = `https://covers.openlibrary.org/b/isbn/${book.isbn}-L.jpg`;
+      if (imgEl && (book.coverUrl || book.isbn)) {
+        imgEl.src = book.coverUrl || `https://covers.openlibrary.org/b/isbn/${book.isbn}-L.jpg`;
         imgEl.alt = book.title;
       }
       modal.classList.remove("simpleshelf-modal--hidden");

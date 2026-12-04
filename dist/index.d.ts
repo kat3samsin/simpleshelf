@@ -10,6 +10,7 @@ export interface BookInput {
     title: string;
     author?: string;
     isbn?: string;
+    coverUrl?: string;
     pages?: number;
     color?: string;
     progress?: number;
@@ -19,12 +20,14 @@ export interface BookInput {
 /**
  * Internal book representation with all values populated
  */
-export interface Book extends Required<Omit<BookInput, 'url'>> {
+export interface Book extends Required<Omit<BookInput, 'url' | 'coverUrl'>> {
+    coverUrl?: string;
     tilt: number;
     gap: number;
     url?: string;
 }
 export interface ShelfOptions {
+    layout?: 'spines' | 'display';
     align?: 'left' | 'center' | 'right';
     showProgress?: boolean;
     onBookClick?: (book: Book, element: HTMLElement) => void;

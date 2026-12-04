@@ -57,6 +57,19 @@ const shelf = SimpleShelf.createShelf(books);
 container.appendChild(shelf);
 ```
 
+### Front-facing cover display
+
+Pass `layout: 'display'` to show the books face out on a ledge. Use an ISBN for an Open Library cover or provide your own image with `coverUrl`. The shelf shows the title when a cover is unavailable.
+
+```javascript
+const display = SimpleShelf.createShelf(books, {
+  layout: 'display',
+  align: 'center',
+  onBookClick: (book) => modal.open(book) // Your initialized book modal
+});
+document.getElementById('featured-books').append(display);
+```
+
 ### With More Details
 
 ```javascript
